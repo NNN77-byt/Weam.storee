@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> وئام بيوتي | Lumière Beauté - متجر المكياج والجمال</title>
+  <!-- خط تجوال العربي الفاخر -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- مكتبة أيقونات Lucide الاحترافية -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --primary: #b8336a;
+      --primary-dark: #8f2250;
+      --secondary: #f9edf2;
+      --accent: #c59b27;
+      --bg: #fffbfc;
+      --surface: #ffffff;
+      --text: #221c1e;
+      --muted: #6e5f65;
+      --border: #eddde4;
+      --success: #2a9d8f;
+      --shadow: 0 10px 28px rgba(184, 51, 106, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .icon-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+    }
+
+    /* الشريط العلوي */
+    .top-bar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .top-bar span {
+      background: rgba(255,255,255,0.2);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* الهيدر */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 14px rgba(0,0,0,0.03);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo small {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 42px 10px 16px;
+      border-radius: 30px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      background: var(--secondary);
+      border: none;
+      color: var(--primary-dark);
+      padding: 10px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 20px;
+    }
+
+    .icon-btn:hover .badge {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    /* القسم الرئيسي (Hero) */
+    .hero {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f3e5f5 100%);
+      border-radius: 24px;
+      padding: 48px 40px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #4a3b41;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: var(--secondary);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-emblem {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 20px 40px rgba(184, 51, 106, 0.15);
+      border: 2px solid #fff;
+      color: var(--primary);
+    }
+
+    /* شريط المميزات */
+    .features-strip {
+      max-width: 1280px;
+      margin: 0 auto 30px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--secondary);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* مستشارة المكياج الذكية */
+    .advisor-section {
+      max-width: 1280px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .advisor-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .advisor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+    }
+
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 0.95rem;
+    }
+
+    .advisor-result {
+      background: var(--secondary);
+      padding: 18px;
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* الفلاتر والمنتجات */
+    .shop-container {
+      max-width: 1280px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .categories-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filters-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .filters-row select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    /* شبكة المنتجات */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      z-index: 2;
+      color: var(--muted);
+    }
+
+    .wish-btn.active {
+      background: #ffe3ec;
+      color: #e63946;
+      border-color: #e63946;
+    }
+
+    .product-visual {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: linear-gradient(135deg, #fdf2f6, #f5e1ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s ease;
+    }
+
+    .product-card:hover .product-visual img {
+      transform: scale(1.06);
+    }
+
+    .cat-floating-icon {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .product-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-cat {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--primary);
+    }
+
+    .product-skin {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* شارات المكونات الفعالة */
+    .ingredients-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .ing-tag {
+      background: var(--secondary);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .shades-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .shade-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #ccc;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .shade-dot.selected {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .product-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* القائمة الجانبية للسلة */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      display: none;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      background: var(--surface);
+      z-index: 201;
+      transform: translateX(-100%);
+      transition: 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 25px rgba(0,0,0,0.15);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+    }
+
+    .shipping-bar {
+      background: var(--secondary);
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-item-img {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--secondary);
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .drawer-footer {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .coupon-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .coupon-box input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    /* النوافذ المنبثقة (Modal) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .detail-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .checkout-form input, .checkout-form select {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* الفوتر */
+    footer {
+      background: #1f171a;
+      color: #f3e8ec;
+      padding: 40px 20px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .footer-grid h4 {
+      color: #fff;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: #b8a6ad;
+    }
+
+    /* إشعار سريع */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      z-index: 400;
+      display: none;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 768px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 32px 20px;
+      }
+      .hero h1 { font-size: 1.8rem; }
+      .hero-btns { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <div class="top-bar">
+    <i data-lucide="sparkles" style="width:16px;height:16px;"></i>
+    شحن مجاني للطلبات فوق 50$ | استخدمي كود الخصم <span>GLOW15</span> للحصول على خصم 15%
+  </div>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon"><i data-lucide="gem"></i></span>
+وئام بيوتي <small>Lumière</small>
+      </a>
+
+      <div class="search-box">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" placeholder="ابحثي بالاسم أو المكونات (هيالورونيك، فيتامين E، ماسكارا...)" oninput="filterProducts()">
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="openWishlist()">
+          <i data-lucide="heart" style="width:18px;height:18px;"></i>
+          المفضلة <span class="badge" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn" onclick="openCart()">
+          <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i>
+          السلة <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="hero-tag">
+          <i data-lucide="crown" style="width:16px;height:16px;"></i> تشكيلة 2026 الحصرية
+        </span>
+        <h1>جمالكِ الطبيعي يستحق لمسة من الفخامة</h1>
+        <p>مستحضرات تجميل غنية بالمكونات المغذية للبشرة، مصممة لتناسب كافة أنواع البشرة ودرجاتها بثبات يدوم طوال اليوم.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">
+            <i data-lucide="shopping-cart" style="width:18px;height:18px;"></i> تسوقي الآن
+          </button>
+          <button class="btn-outline" onclick="document.getElementById('advisorSection').scrollIntoView({behavior:'smooth'})">
+            <i data-lucide="wand-2" style="width:18px;height:18px;"></i> مستشارة المكياج الذكية
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-emblem">
+          <i data-lucide="sparkles" style="width:52px;height:52px;"></i>
+          <strong style="font-size:1.1rem;">100% أصلي</strong>
+          <span style="font-size:0.85rem; color:var(--muted);">مختبر طبياً وآمن</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- شريط المميزات -->
+  <section class="features-strip">
+    <div class="feature-box">
+      <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+      <div><strong>مكونات آمنة ونظيفة</strong><br><small style="color:var(--muted);">خالية من البارابين والعطور القاسية</small></div>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon"><i data-lucide="leaf"></i></div>
+      <div><strong>نباتي 100%</strong><br><small style="color:var(--muted);">غير مجرب على الحيوانات</small></div>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon"><i data-lucide="truck"></i></div>
+      <div><strong>توصيل سريع وآمن</strong><br><small style="color:var(--muted);">تغليف يحافظ على جودة المنتجات</small></div>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon"><i data-lucide="award"></i></div>
+      <div><strong>ضمان الجودة</strong><br><small style="color:var(--muted);">استبدال سهل خلال 14 يوماً</small></div>
+    </div>
+  </section>
+
+  <!-- مستشارة المكياج الذكية -->
+  <section class="advisor-section" id="advisorSection">
+    <div class="advisor-box">
+      <div class="advisor-header">
+        <div>
+          <h2 style="color: var(--primary-dark); display:flex; align-items:center; gap:8px;">
+            <i data-lucide="wand-2"></i> مستشارة المكياج الذكية
+          </h2>
+          <p style="color: var(--muted); font-size: 0.95rem;">حددي مواصفات بشرتكِ وسنختار لكِ الروتين المثالي بمكوناته المناسبة</p>
+        </div>
+        <button class="btn-primary" onclick="generateRoutine()">
+          <i data-lucide="sparkles" style="width:18px;height:18px;"></i> اقترحي لي روتيني
+        </button>
+      </div>
+
+      <div class="advisor-grid">
+        <div class="form-group">
+          <label>نوع البشرة</label>
+          <select id="advSkin">
+            <option value="دهنية">بشرة دهنية</option>
+            <option value="جافة">بشرة جافة</option>
+            <option value="مختلطة">بشرة مختلطة</option>
+            <option value="حساسة">بشرة حساسة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الأندرتون (لون البشرة الداخلي)</label>
+          <select id="advTone">
+            <option value="دافئ">دافئ (ذهبي / خوخي)</option>
+            <option value="بارد">بارد (وردي / مزرق)</option>
+            <option value="محايد">محايد (مزيج متوازن)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الإطلالة المطلوبة</label>
+          <select id="advLook">
+            <option value="يومي">مكياج يومي ناعم</option>
+            <option value="سهرات">مكياج سهرات ومناسبات</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="advisor-result" id="advisorResult">
+        <div id="advisorText"></div>
+        <button class="btn-primary" onclick="addRoutineToCart()">
+          <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> أضيفي المجموعة للسلة
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المتجر والمنتجات -->
+  <main class="shop-container" id="shopSection">
+    <h2 class="section-title">تصفحي حسب الفئة</h2>
+
+    <!-- أزرار الفئات بأيقونات حقيقية -->
+    <div class="categories-bar" id="categoriesBar">
+      <button class="cat-pill active" data-cat="الكل" onclick="selectCategory(this)">
+        <i data-lucide="layout-grid" style="width:16px;height:16px;"></i> الكل (16)
+      </button>
+      <button class="cat-pill" data-cat="البشرة والأساس" onclick="selectCategory(this)">
+        <i data-lucide="droplets" style="width:16px;height:16px;"></i> البشرة والأساس
+      </button>
+      <button class="cat-pill" data-cat="العيون" onclick="selectCategory(this)">
+        <i data-lucide="eye" style="width:16px;height:16px;"></i> العيون
+      </button>
+      <button class="cat-pill" data-cat="الشفاه" onclick="selectCategory(this)">
+        <i data-lucide="smile" style="width:16px;height:16px;"></i> الشفاه
+      </button>
+      <button class="cat-pill" data-cat="الخدود والإضاءة" onclick="selectCategory(this)">
+        <i data-lucide="sun" style="width:16px;height:16px;"></i> الخدود والإضاءة
+      </button>
+      <button class="cat-pill" data-cat="الفرش والأدوات" onclick="selectCategory(this)">
+        <i data-lucide="brush" style="width:16px;height:16px;"></i> الفرش والأدوات
+      </button>
+      <button class="cat-pill" data-cat="مجموعات وهدايا" onclick="selectCategory(this)">
+        <i data-lucide="gift" style="width:16px;height:16px;"></i> مجموعات وهدايا
+      </button>
+    </div>
+
+    <!-- شريط الفلترة والترتيب -->
+    <div class="filters-row">
+      <div>
+        <label style="font-weight:700; margin-left:8px;">نوع البشرة:</label>
+        <select id="skinFilter" onchange="filterProducts()">
+          <option value="الكل">جميع أنواع البشرة</option>
+          <option value="دهنية">دهنية</option>
+          <option value="جافة">جافة</option>
+          <option value="مختلطة">مختلطة</option>
+          <option value="حساسة">حساسة</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="font-weight:700; margin-left:8px;">ترتيب حسب:</label>
+        <select id="sortFilter" onchange="filterProducts()">
+          <option value="default">الأكثر شهرة</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+          <option value="rating">الأعلى تقييماً</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- شبكة عرض المنتجات -->
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- سلة المشتريات الجانبية -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawers()"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3 style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="shopping-bag" style="color:var(--primary);"></i> سلة المشتريات
+      </h3>
+      <button class="close-btn" onclick="closeDrawers()"><i data-lucide="x"></i></button>
+    </div>
+    <div class="shipping-bar" id="shippingBar">
+      أضيفي منتجات بقيمة 50$ للحصول على شحن مجاني!
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="coupon-box">
+        <input type="text" id="couponInput" placeholder="كود الخصم (مثال: GLOW15)">
+        <button class="add-btn" onclick="applyCoupon()">تطبيق</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; margin-bottom:12px;">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">0.00 $</span>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="openCheckout()">إتمام الطلب الآن</button>
+    </div>
+  </aside>
+
+  <!-- نافذة المفضلة / التفاصيل / الدفع -->
+  <div class="modal" id="mainModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content" id="modalBody"></div>
+  </div>
+
+  <!-- إشعار Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4><i data-lucide="gem"></i> لوميير بيوتي</h4>
+        <p style="font-size:0.9rem; color:#d1c1c7;">وجهتكِ الأولى لعالم المكياج والجمال الأصلي، منتجات غنية بالمكونات الطبيعية وخالية من القسوة على الحيوانات.</p>
+      </div>
+      <div>
+        <h4><i data-lucide="info"></i> روابط سريعة</h4>
+        <p style="font-size:0.9rem; color:#d1c1c7;">سياسة الاسترجاع والاستبدال<br>الشحن والتوصيل<br>دليل المكونات الآمنة</p>
+      </div>
+      <div>
+        <h4><i data-lucide="mail"></i> تواصلي معنا</h4>
+        <p style="font-size:0.9rem; color:#d1c1c7;">خدمة العملاء على مدار الساعة<br>support@lumiere-beauty.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 لوميير بيوتي - جميع الحقوق محفوظة
+    </div>
+  </footer>
+
+  <!-- كود الجافاسكربت التفاعلي -->
+  <script>
+    // أيقونات الفئات
+    const categoryIcons = {
+      "البشرة والأساس": "droplets",
+      "العيون": "eye",
+      "الشفاه": "smile",
+      "الخدود والإضاءة": "sun",
+      "الفرش والأدوات": "brush",
+      "مجموعات وهدايا": "gift"
+    };
+
+    // قاعدة بيانات شاملة (16 منتجاً بمكونات مفصلة وصور حقيقية)
+    const products = [
+      // --- البشرة والأساس ---
+      {
+        id: 1,
+        name: "فاونديشن سيلك جلو المخملي",
+        category: "البشرة والأساس",
+        skin: ["جافة", "مختلطة", "حساسة"],
+        price: 34,
+        rating: 4.9,
+        badge: "الأكثر مبيعاً",
+        image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["حمض الهيالورونيك", "فيتامين E", "السكوالين النباتي"],
+        usage: "يوزع بفرشاة أو إسفنجة رطبة من منتصف الوجه للخارج لتغطية مشرقة.",
+        shades: [
+          { name: "عاجي فاتح", hex: "#f5d6c6" },
+          { name: "بيج دافئ", hex: "#dfb18b" },
+          { name: "عسلي", hex: "#b87c56" },
+          { name: "موكا غني", hex: "#7c4b32" }
+        ],
+        desc: "تغطية متوسطة إلى كاملة قابلة للبناء تمنح البشرة ترطيباً عميقاً وإشراقة صحية لمدة 24 ساعة."
+      },
+      {
+        id: 2,
+        name: "فاونديشن مات كنترول الخالي من الزيوت",
+        category: "البشرة والأساس",
+        skin: ["دهنية", "مختلطة"],
+        price: 32,
+        rating: 4.8,
+        badge: "ثبات 16 ساعة",
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["النياسيناميد", "طين الكاولين", "مستخلص الشاي الأخضر"],
+        usage: "توضع طبقة رقيقة وتُدمج بسرعة للحصول على مظهر مخملي مطفي طوال اليوم.",
+        shades: [
+          { name: "بورسلين", hex: "#f3d2c1" },
+          { name: "رملي", hex: "#d6a57c" },
+          { name: "كراميل", hex: "#a66a44" }
+        ],
+        desc: "يتحكم بإفراز الدهون ويقلل مظهر المسام بلمسة نهائية مطفية ناعمة ومقاومة للرطوبة."
+      },
+      {
+        id: 3,
+        name: "كونسيلر راديانت لإخفاء الهالات",
+        category: "البشرة والأساس",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 23,
+        rating: 4.9,
+        badge: "مضاد للتجاعيد",
+        image: "https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["الكافيين المنشط", "الببتيدات", "فيتامين C"],
+        usage: "توضع نقاط أسفل العين وعلى التصبغات ثم تُربت بلطف بأطراف الأصابع أو الإسفنجة.",
+        shades: [
+          { name: "فانيلا", hex: "#f6decb" },
+          { name: "كاسترد", hex: "#e4b995" },
+          { name: "توفي", hex: "#b07650" }
+        ],
+        desc: "تركيبة كريمية خفيفة الوزن تغطي الهالات السوداء دون تكتل في الخطوط الدقيقة."
+      },
+      {
+        id: 4,
+        name: "بودرة تثبيت حريرية شفافة",
+        category: "البشرة والأساس",
+        skin: ["دهنية", "مختلطة", "حساسة"],
+        price: 26,
+        rating: 4.7,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["بودرة الأرز الدقيقة", "السيليكا الطبيعية", "فيتامين E"],
+        usage: "تُمرر بفرشاة كبيرة ناعمة على منطقة T-Zone وأسفل العين لتثبيت المكياج.",
+        shades: [
+          { name: "شفاف عالمي", hex: "#f7ebe1" },
+          { name: "موزي دافئ", hex: "#edd19c" }
+        ],
+        desc: "تثبت المكياج لساعات طويلة وتمنح البشرة فلتر تنعيم فوري بدون انعكاس أبيض في التصوير."
+      },
+
+      // --- العيون ---
+      {
+        id: 5,
+        name: "باليت ظلال العيون روز جولد (12 لون)",
+        category: "العيون",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 42,
+        rating: 4.8,
+        badge: "تشكيلة محدودة",
+        image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["زيت الجوجوبا", "الميكا المعدنية النقية", "فيتامين E"],
+        usage: "استخدمي الألوان المطفية لكسرة الجفن والدرجات اللامعة في منتصف الجفن لإضاءة ساحرة.",
+        shades: [
+          { name: "تدرجات دافئة", hex: "#d49a89" },
+          { name: "تدرجات برونزية", hex: "#8d5b4c" }
+        ],
+        desc: "مزيج متناغم من الألوان المطفية واللؤلؤية عالية الصبغة وسهلة الدمج دون تناثر."
+      },
+      {
+        id: 6,
+        name: "ماسكارا لاش ليفت لتكثيف وتطويل الرموش",
+        category: "العيون",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 22,
+        rating: 4.9,
+        badge: "مقاومة للماء",
+        image: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["زيت الخروع العضوي", "البانثينول (B5)", "شمع الكرنوبا النباتي"],
+        usage: "مرري الفرشاة من جذور الرموش بحركة متعرجة للأعلى للحصول على كثافة مضاعفة.",
+        shades: [
+          { name: "أسود فاحم", hex: "#111111" },
+          { name: "بني داكن", hex: "#4a2c2a" }
+        ],
+        desc: "فرشاة سيليكون دقيقة ترفع الرموش وتغذيها من الجذور دون تكتل أو تلطخ."
+      },
+      {
+        id: 7,
+        name: "آيلاينر سائل بريسيجن المقاوم للماء",
+        category: "العيون",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 18,
+        rating: 4.7,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["ماء الورد المقطر", "أصباغ كربونية نقية", "الألوفيرا"],
+        usage: "ارسمي خطاً رفيعاً بمحاذاة خط الرموش العلوي واسحبيه للخارج لرسمة آيلاينر مجنحة.",
+        shades: [
+          { name: "أسود حبري", hex: "#0d0d0d" },
+          { name: "بني إسبريسو", hex: "#3d2314" }
+        ],
+        desc: "رأس لبادي فائق الدقة يتيح لكِ التحكم الكامل في سماكة الخط مع ثبات يدوم 24 ساعة."
+      },
+      {
+        id: 8,
+        name: "جل تثبيت وتكثيف الحواجب الشفاف",
+        category: "العيون",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 17,
+        rating: 4.6,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["البيوتين", "زيت الأرغان", "الكيراتين النباتي"],
+        usage: "مشطي شعيرات الحاجب للأعلى وللخارج لتثبيتها بمظهر مرتب وطبيعي.",
+        shades: [
+          { name: "شفاف", hex: "#e8e8e8" },
+          { name: "بني رمادي", hex: "#6e5c52" }
+        ],
+        desc: "يرفع ويثبت شعيرات الحاجب طوال اليوم دون ترك أي بقايا بيضاء أو ملمس قاسٍ."
+      },
+
+      // --- الشفاه ---
+      {
+        id: 9,
+        name: "أحمر شفاه فيلفيت روج السائل",
+        category: "الشفاه",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 19,
+        rating: 4.9,
+        badge: "جديد",
+        image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["زبدة الشيا", "فيتامين E", "زيت بذور الرمان"],
+        usage: "وزعيه على شفاه نظيفة واتركيه 30 ثانية ليجف بلمسة مخملية ناعمة.",
+        shades: [
+          { name: "أحمر كلاسيكي", hex: "#b81d3a" },
+          { name: "نيود وردي", hex: "#c97b84" },
+          { name: "توتي داكن", hex: "#72233a" },
+          { name: "خوخي ناعم", hex: "#e08e79" }
+        ],
+        desc: "لون غني من تمريرة واحدة دون جفاف أو تشقق للشفاه بفضل تركيبته المرطبة."
+      },
+      {
+        id: 10,
+        name: "ملمع شفاه ببتيد جلو المرطب",
+        category: "الشفاه",
+        skin: ["جافة", "مختلطة", "حساسة"],
+        price: 20,
+        rating: 4.8,
+        badge: "رائج جداً",
+        image: "https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["ببتيدات الامتلاء", "زبدة المورومورو", "حمض الهيالورونيك"],
+        usage: "يُستخدم بمفرده للمعان زجاجي أو فوق أحمر الشفاه لإضافة حجم ونعومة.",
+        shades: [
+          { name: "وردي كريستالي", hex: "#f4acb7" },
+          { name: "كراميل شفاف", hex: "#d49a79" },
+          { name: "توتي لامع", hex: "#a84664" }
+        ],
+        desc: "يعالج جفاف الشفاه ويمنحها مظهراً ممتلئاً ولامعاً بدون أي شعور باللزوجة."
+      },
+      {
+        id: 11,
+        name: "قلم تحديد الشفاه الكريمي",
+        category: "الشفاه",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 14,
+        rating: 4.7,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["زيت جوز الهند", "شمع العسل النباتي", "فيتامين C"],
+        usage: "حددي محيط الشفاه بدقة واملئيها قليلاً لزيادة ثبات أحمر الشفاه.",
+        shades: [
+          { name: "نيود بني", hex: "#a66d60" },
+          { name: "وردي دافئ", hex: "#c46d78" }
+        ],
+        desc: "قوام كريمي ينساب بسلاسة لتحديد الشفاه ومنع سيلان الروج طوال اليوم."
+      },
+
+      // --- الخدود والإضاءة ---
+      {
+        id: 12,
+        name: "بلاشر سائل سوفت بيتال",
+        category: "الخدود والإضاءة",
+        skin: ["جافة", "مختلطة", "حساسة"],
+        price: 24,
+        rating: 4.9,
+        badge: "الأكثر طلباً",
+        image: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["مستخلص زهرة اللوتس", "النياسيناميد", "زيت بذور العنب"],
+        usage: "ضعي نقطة صغيرة على تفاحة الخد وادمجيها للأعلى باتجاه الصدغين.",
+        shades: [
+          { name: "وردي مشرق", hex: "#f2849e" },
+          { name: "مرجاني دافئ", hex: "#ee6c4d" },
+          { name: "توتي ناعم", hex: "#a44a68" }
+        ],
+        desc: "قطرة واحدة تمنح خدودكِ تورداً طبيعياً ومشرقاً يندمج بسلاسة مع البشرة."
+      },
+      {
+        id: 13,
+        name: "هايلايتر لؤلؤي سيليستيال جلو",
+        category: "الخدود والإضاءة",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 28,
+        rating: 4.8,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1515688594390-b649af70d282?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["لآلئ دقيقة عاكسة للضوء", "زيت اللوز الحلو", "فيتامين E"],
+        usage: "يُوضع على أعلى عظام الخد، جسر الأنف، وتحت عظمة الحاجب لإشراقة فاخرة.",
+        shades: [
+          { name: "شامبانيا ذهبي", hex: "#f3d5b5" },
+          { name: "لؤلؤي وردي", hex: "#f5ccd4" }
+        ],
+        desc: "إضاءة ناعمة كالحرير تندمج مع البشرة دون إظهار ملمس المسام."
+      },
+
+      // --- الفرش والأدوات ---
+      {
+        id: 14,
+        name: "طقم فرش المكياج الاحترافي (8 قطع)",
+        category: "الفرش والأدوات",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 38,
+        rating: 4.8,
+        badge: "قيمة رائعة",
+        image: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["ألياف تاكلون النباتية", "مقابض خشبية مستدامة", "حلقات ألمنيوم مقاومة للصدأ"],
+        usage: "يشمل فرشاة فاونديشن، بودرة، بلاشر، هايلايتر، و4 فرش لدمج ورسم العيون.",
+        shades: [
+          { name: "ذهبي وردي", hex: "#e5b3a3" }
+        ],
+        desc: "شعيرات فائقة النعومة وكثيفة تضمن توزيعاً متساوياً دون امتصاص زائد للمنتج."
+      },
+      {
+        id: 15,
+        name: "إسفنجة دمج المكياج المخملية",
+        category: "الفرش والأدوات",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 12,
+        rating: 4.7,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1590156546946-ce55a12a6a5d?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["فوم ميكروفايبر خالٍ من اللاتكس", "مضاد للبكتيريا"],
+        usage: "بلليها بالماء واعصريها جيداً قبل استخدامها لدمج الفاونديشن والكونسيلر.",
+        shades: [
+          { name: "وردي ناعم", hex: "#f2a2b8" }
+        ],
+        desc: "تصميم مائل يسهل الوصول لزوايا الأنف وأسفل العين لمظهر بشرة طبيعي بلا خطوط."
+      },
+
+      // --- مجموعات وهدايا ---
+      {
+        id: 16,
+        name: "بوكس الإطلالة المتكاملة الفاخر",
+        category: "مجموعات وهدايا",
+        skin: ["دهنية", "جافة", "مختلطة", "حساسة"],
+        price: 68,
+        rating: 5.0,
+        badge: "وفر 20%",
+        image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["مجموعة مختارة بفيتامين E", "حمض الهيالورونيك", "زبدة الشيا"],
+        usage: "هدية مثالية متكاملة لإطلالة نهارية أو مسائية ساحرة في دقائق معدودة.",
+        shades: [
+          { name: "إصدار الهدايا الملكي", hex: "#b8336a" }
+        ],
+        desc: "يضم أحمر شفاه فيلفيت، ماسكارا لاش ليفت، بلاشر سائل، وهايلايتر لؤلؤي في علبة فاخرة."
+      }
+    ];
+
+    // حالة التطبيق
+    let currentCategory = "الكل";
+    let selectedShades = {};
+    let cart = JSON.parse(localStorage.getItem("lumiere_cart")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("lumiere_wish")) || [];
+    let discountRate = 0;
+    let recommendedIds = [];
+
+    // تهيئة الدرجات الافتراضية
+    products.forEach(p => {
+      selectedShades[p.id] = p.shades[0].name;
+    });
+
+    // عرض المنتجات
+    function renderProducts(list) {
+      const grid = document.getElementById("productsGrid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted);">لا توجد منتجات مطابقة لخيارات البحث الحالية.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isWished = wishlist.includes(p.id);
+        const catIcon = categoryIcons[p.category] || "sparkles";
+        const shadesHtml = p.shades.map(s => `
+          <span class="shade-dot ${selectedShades[p.id] === s.name ? 'selected' : ''}"
+                style="background:${s.hex}"
+                title="${s.name}"
+                onclick="selectShade(${p.id}, '${s.name}', this)"></span>
+        `).join("");
+
+        const ingredientsHtml = p.ingredients.slice(0, 2).map(ing => `
+          <span class="ing-tag">${ing}</span>
+        `).join("");
+
+        return `
+          <div class="product-card">
+            ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+            <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWish(${p.id})" title="أضيفي للمفضلة">
+              <i data-lucide="heart" style="width:17px;height:17px; ${isWished ? 'fill:#e63946;' : ''}"></i>
+            </button>
+            <div class="product-visual" onclick="openProductModal(${p.id})">
+              <img src="${p.image}" alt="${p.name}" loading="lazy">
+              <span class="cat-floating-icon" title="${p.category}">
+                <i data-lucide="${catIcon}" style="width:17px;height:17px;"></i>
+              </span>
+            </div>
+            <div class="product-body">
+              <div class="product-cat">
+                <span>${p.category}</span>
+                <span style="display:flex; align-items:center; gap:3px; color:#d49b00;">
+                  <i data-lucide="star" style="width:14px;height:14px;fill:#d49b00;"></i> ${p.rating}
+                </span>
+              </div>
+              <h3 class="product-title" onclick="openProductModal(${p.id})">${p.name}</h3>
+              <p class="product-skin">البشرة: ${p.skin.join("، ")}</p>
+              
+              <!-- أبرز المكونات -->
+              <div class="ingredients-tags">
+                ${ingredientsHtml}
+                <span class="ing-tag" style="cursor:pointer; background:#eee; color:#444;" onclick="openProductModal(${p.id})">+ التفاصيل</span>
+              </div>
+
+              <div class="shades-row">
+                ${shadesHtml}
+                <small style="color:var(--muted); margin-right:4px;" id="shadeLabel-${p.id}">${selectedShades[p.id]}</small>
+              </div>
+              <div class="product-footer">
+                <span class="price">${p.price} $</span>
+                <button class="add-btn" onclick="addToCart(${p.id})">
+                  <i data-lucide="plus" style="width:16px;height:16px;"></i> للسلة
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // تفعيل أيقونات Lucide بعد الرسم
+      lucide.createIcons();
+    }
+
+    // اختيار الدرجة اللونية
+    function selectShade(productId, shadeName, el) {
+      selectedShades[productId] = shadeName;
+      const parent = el.parentElement;
+      parent.querySelectorAll(".shade-dot").forEach(d => d.classList.remove("selected"));
+      el.classList.add("selected");
+      document.getElementById(`shadeLabel-${productId}`).textContent = shadeName;
+    }
+
+    // اختيار الفئة
+    function selectCategory(btn) {
+      document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.dataset.cat;
+      filterProducts();
+    }
+
+    // الفلترة والبحث بالاسم أو المكونات
+    function filterProducts() {
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+      const skin = document.getElementById("skinFilter").value;
+      const sort = document.getElementById("sortFilter").value;
+
+      let filtered = products.filter(p => {
+        const matchCat = currentCategory === "الكل" || p.category === currentCategory;
+        const matchSkin = skin === "الكل" || p.skin.includes(skin);
+        const matchIngredients = p.ingredients.some(ing => ing.toLowerCase().includes(search));
+        const matchSearch = p.name.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search) || matchIngredients;
+        return matchCat && matchSkin && matchSearch;
+      });
+
+      if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+      if (sort === "rating") filtered.sort((a, b) => b.rating - a.rating);
+
+      renderProducts(filtered);
+    }
+
+    // مستشارة المكياج الذكية
+    function generateRoutine() {
+      const skin = document.getElementById("advSkin").value;
+      const tone = document.getElementById("advTone").value;
+      const look = document.getElementById("advLook").value;
+
+      const foundationId = (skin === "دهنية" || skin === "مختلطة") ? 2 : 1;
+      const eyeId = look === "سهرات" ? 5 : 6;
+      const lipId = look === "سهرات" ? 9 : 10;
+
+      recommendedIds = [foundationId, eyeId, lipId];
+      const names = recommendedIds.map(id => products.find(p => p.id === id).name);
+
+      document.getElementById("advisorText").innerHTML = `
+        <strong>روتينكِ المقترح للبشرة ال${skin} (أندرتون ${tone} - إطلالة ${look}):</strong><br>
+        <span style="color:var(--primary-dark);">1. ${names[0]} &nbsp;|&nbsp; 2. ${names[1]} &nbsp;|&nbsp; 3. ${names[2]}</span>
+      `;
+      document.getElementById("advisorResult").style.display = "flex";
+    }
+
+    function addRoutineToCart() {
+      recommendedIds.forEach(id => addToCart(id, false));
+      showToast("تم إضافة روتينكِ المقترح بالكامل إلى السلة!");
+      openCart();
+    }
+
+    // إدارة السلة
+    function addToCart(productId, notify = true) {
+      const product = products.find(p => p.id === productId);
+      const shade = selectedShades[productId];
+      const existing = cart.find(item => item.id === productId && item.shade === shade);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          shade: shade,
+          qty: 1
+        });
+      }
+
+      saveAndUpdateCart();
+      if (notify) showToast(`تمت إضافة "${product.name}" (${shade}) للسلة`);
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveAndUpdateCart();
+    }
+
+    function saveAndUpdateCart() {
+      localStorage.setItem("lumiere_cart", JSON.stringify(cart));
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      if (!cart.length) {
+        container.innerHTML = `<p style="text-align:center; color:var(--muted); margin-top:40px;">سلة المشتريات فارغة حالياً</p>`;
+        document.getElementById("cartTotal").textContent = "0.00 $";
+        document.getElementById("shippingBar").textContent = "أضيفي منتجات بقيمة 50$ للحصول على شحن مجاني!";
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        subtotal += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+            <div class="cart-item-info">
+              <strong style="font-size:0.95rem;">${item.name}</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">الدرجة: ${item.shade}</div>
+              <div style="color:var(--primary); font-weight:700;">${item.price * item.qty} $</div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const shippingBar = document.getElementById("shippingBar");
+      if (subtotal >= 50) {
+        shippingBar.innerHTML = "تهانينا! حصلتِ على <strong>شحن مجاني</strong> لهذا الطلب";
+      } else {
+        shippingBar.innerHTML = `أضيفي منتجات بقيمة <strong>${(50 - subtotal).toFixed(0)}$</strong> للحصول على شحن مجاني!`;
+      }
+
+      const finalTotal = subtotal * (1 - discountRate);
+      document.getElementById("cartTotal").textContent = `${finalTotal.toFixed(2)} $`;
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      if (code === "GLOW15") {
+        discountRate = 0.15;
+        renderCart();
+        showToast("تم تطبيق خصم 15% بنجاح!");
+      } else {
+        showToast("كود الخصم غير صحيح (جربي GLOW15)");
+      }
+    }
+
+    // المفضلة
+    function toggleWish(id) {
+      const idx = wishlist.indexOf(id);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast("تمت الإزالة من المفضلة");
+      } else {
+        wishlist.push(id);
+        showToast("تمت الإضافة إلى قائمة المفضلة");
+      }
+      localStorage.setItem("lumiere_wish", JSON.stringify(wishlist));
+      document.getElementById("wishCount").textContent = wishlist.length;
+      filterProducts();
+    }
+
+    function openWishlist() {
+      const wishedProducts = products.filter(p => wishlist.includes(p.id));
+      const modalBody = document.getElementById("modalBody");
+      modalBody.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h3 style="display:flex; align-items:center; gap:8px;">
+            <i data-lucide="heart" style="color:var(--primary);"></i> قائمة المفضلة (${wishedProducts.length})
+          </h3>
+          <button class="close-btn" onclick="closeModal()"><i data-lucide="x"></i></button>
+        </div>
+        ${wishedProducts.length ? wishedProducts.map(p => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="${p.image}" style="width:46px;height:46px;border-radius:8px;object-fit:cover;">
+              <div><strong>${p.name}</strong><br><small style="color:var(--primary); font-weight:700;">${p.price} $</small></div>
+            </div>
+            <button class="add-btn" onclick="addToCart(${p.id}); closeModal();">نقل للسلة</button>
+          </div>
+        `).join("") : "<p style='color:var(--muted); text-align:center; padding:20px;'>لا توجد منتجات في المفضلة بعد.</p>"}
+      `;
+      document.getElementById("mainModal").style.display = "flex";
+      lucide.createIcons();
+    }
+
+    // نافذة تفاصيل المنتج والمكونات
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      const modalBody = document.getElementById("modalBody");
+      modalBody.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="product-cat">${p.category} • ⭐ ${p.rating}</span>
+          <button class="close-btn" onclick="closeModal()"><i data-lucide="x"></i></button>
+        </div>
+        <img src="${p.image}" alt="${p.name}" class="modal-product-img">
+        <h2 style="margin-bottom:8px;">${p.name}</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">${p.desc}</p>
+        
+        <div class="detail-box">
+          <strong style="color:var(--primary-dark); display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <i data-lucide="flask-conical" style="width:16px;height:16px;"></i> المكونات الفعالة والتركيبة:
+          </strong>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${p.ingredients.map(i => `<span class="ing-tag">${i}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <strong style="color:var(--primary-dark); display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+            <i data-lucide="sparkles" style="width:16px;height:16px;"></i> طريقة الاستخدام المثلى:
+          </strong>
+          <p style="color:var(--text); font-size:0.88rem;">${p.usage}</p>
+        </div>
+
+        <p style="font-size:0.9rem; margin-bottom:16px;"><strong>يناسب البشرة:</strong> ${p.skin.join("، ")}</p>
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:14px;">
+          <span class="price" style="font-size:1.4rem;">${p.price} $</span>
+          <button class="btn-primary" onclick="addToCart(${p.id}); closeModal();">
+            <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> أضيفي للسلة (${selectedShades[p.id]})
+          </button>
+        </div>
+      `;
+      document.getElementById("mainModal").style.display = "flex";
+      lucide.createIcons();
+    }
+
+    // إتمام الطلب
+    function openCheckout() {
+      if (!cart.length) return showToast("السلة فارغة! أضيفي منتجات أولاً.");
+      closeDrawers();
+      const modalBody = document.getElementById("modalBody");
+      modalBody.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h3 style="display:flex; align-items:center; gap:8px;">
+            <i data-lucide="package-check" style="color:var(--primary);"></i> إتمام الطلب
+          </h3>
+          <button class="close-btn" onclick="closeModal()"><i data-lucide="x"></i></button>
+        </div>
+        <form class="checkout-form" onsubmit="submitOrder(event)">
+          <input type="text" required placeholder="الاسم الكامل">
+          <input type="tel" required placeholder="رقم الهاتف">
+          <input type="text" required placeholder="الولاية / المدينة والعنوان بالتفصيل">
+          <select>
+            <option>الدفع عند الاستلام</option>
+            <option>بطاقة بنكية (Visa / MasterCard)</option>
+          </select>
+          <button type="submit" class="btn-primary" style="width:100%;">تأكيد الطلب وإرساله</button>
+        </form>
+      `;
+      document.getElementById("mainModal").style.display = "flex";
+      lucide.createIcons();
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      cart = [];
+      discountRate = 0;
+      saveAndUpdateCart();
+      document.getElementById("modalBody").innerHTML = `
+        <div style="text-align:center; padding:20px;">
+          <div style="width:64px;height:64px;background:var(--secondary);color:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+            <i data-lucide="check-circle-2" style="width:36px;height:36px;"></i>
+          </div>
+          <h2 style="color:var(--primary); margin-bottom:8px;">تم استلام طلبكِ بنجاح!</h2>
+          <p style="color:var(--muted); margin-bottom:20px;">شكراً لتسوقكِ من لوميير بيوتي. سيصلكِ إشعار عند شحن الطلب.</p>
+          <button class="btn-primary" onclick="closeModal()">مواصلة التسوق</button>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // التحكم بالنوافذ والإشعارات
+    function openCart() {
+      document.getElementById("drawerOverlay").style.display = "block";
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function closeDrawers() {
+      document.getElementById("drawerOverlay").style.display = "none";
+      document.getElementById("cartDrawer").classList.remove("open");
+    }
+
+    function closeModal() {
+      document.getElementById("mainModal").style.display = "none";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => { t.style.display = "none"; }, 3000);
+    }
+
+    // تشغيل أولي
+    document.getElementById("wishCount").textContent = wishlist.length;
+    saveAndUpdateCart();
+    filterProducts();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
